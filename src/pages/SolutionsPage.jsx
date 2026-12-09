@@ -160,6 +160,40 @@ const hafiConnectRoles = [
   },
 ];
 
+const elevataAudiences = [
+  {
+    id: 'smes',
+    title: 'For SMEs',
+    icon: (
+      <svg className="h-11 w-11 sm:h-12 sm:w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.25} d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" />
+      </svg>
+    ),
+    steps: [
+      { title: 'Register as an SME', desc: 'Create your business account and tell Elevata what your business does.' },
+      { title: 'Record daily activities', desc: 'Record your sales, purchases, expenses and other daily activities.' },
+      { title: 'System analyses performance', desc: 'Elevata analyses your records to build a picture of your business performance.' },
+      { title: 'Get matched with financial opportunities', desc: 'Receive the loan products your business is eligible for.' },
+      { title: 'Apply, grow and track repayment', desc: 'Apply through the platform, grow your business and track your repayments.' },
+    ],
+  },
+  {
+    id: 'institutions',
+    title: 'For Financial Institutions',
+    icon: (
+      <svg className="h-11 w-11 sm:h-12 sm:w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.25} d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+      </svg>
+    ),
+    steps: [
+      { title: 'Create a financial institution account', desc: 'Register your bank, microfinance or SACCO on Elevata.' },
+      { title: 'Publish financial products', desc: 'Publish your different loan products with their details and eligibility requirements.' },
+      { title: 'System analyses and recommends', desc: 'Elevata analyses SMEs and recommends your products to the ones that are eligible.' },
+      { title: 'Track repayments', desc: 'Follow the repayments of the SMEs you finance.' },
+    ],
+  },
+];
+
 function SolutionModal({ solution, onClose }) {
   if (!solution) return null;
 
@@ -251,6 +285,121 @@ export default function SolutionsPage() {
   const selectedRoleData =
     hafiConnectRoles.find((r) => r.id === activeRole) || hafiConnectRoles[0];
 
+  const renderSolutions = (list) => (
+        <section className="border-t border-[#2B2B2B]/10 pb-10 pt-6 sm:pb-12 sm:pt-8">
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div className="space-y-8 sm:space-y-10">
+              {list.map((solution, i) => (
+                <Reveal key={solution.title} delay={i * 50}>
+                  <div className="grid items-start gap-5 border-b border-[#2B2B2B]/10 pb-8 last:border-b-0 sm:pb-10 lg:grid-cols-[1fr_1fr] lg:gap-8">
+                    <div className="order-2 flex h-full flex-col lg:order-1">
+                      <div className="flex items-start gap-3">
+                        <span className="font-display text-2xl leading-none tracking-[-0.05em] text-graphite/20 sm:text-3xl">
+                          {solution.index}
+                        </span>
+                        <div className="pt-0.5">
+                          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-ink sm:text-xl">
+                            {solution.title}
+                          </h2>
+                          <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-graphite/55">
+                            {solution.subtitle}
+                          </p>
+                          {solution.eyebrow && (
+                            <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-graphite/50">
+                              {solution.eyebrow}
+                            </p>
+                          )}
+                          {solution.heading && (
+                            <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-2xl">
+                              {solution.heading}
+                            </h3>
+                          )}
+                          <p className="mt-3 text-xs leading-6 text-graphite/75 sm:text-sm">
+                            {solution.text}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#2B2B2B]/10 pt-3">
+                        {solution.features.map((feature) => (
+                          <div
+                            key={feature}
+                            className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-graphite/60"
+                          >
+                            <span className="h-px w-3 bg-graphite/30" />
+                            {feature}
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setActiveSolution(solution)}
+                        className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-bold uppercase tracking-[0.2em] text-ink transition-all hover:gap-3"
+                      >
+                        View more
+                        <span className="inline-block h-px w-5 bg-ink" />
+                      </button>
+                    </div>
+
+                    <div className="order-1 lg:order-2">
+                      <div className="overflow-hidden border border-[#2B2B2B]/12 bg-white shadow-sm">
+                        <div className="flex items-center gap-2 border-b border-[#2B2B2B]/10 bg-[#111111] px-3 py-2">
+                          <div className="flex gap-1">
+                            <span className="h-2 w-2 rounded-full bg-white/25" />
+                            <span className="h-2 w-2 rounded-full bg-white/25" />
+                            <span className="h-2 w-2 rounded-full bg-white/25" />
+                          </div>
+                          <span className="mx-auto font-mono text-[9px] uppercase tracking-[0.25em] text-white/60">
+                            {solution.title}
+                          </span>
+                        </div>
+                        <div className="h-[280px] w-full overflow-hidden border-b border-[#2B2B2B]/10 bg-white sm:h-[340px]">
+                          <iframe
+                            src={solution.previewUrl}
+                            title={`${solution.title} inline preview`}
+                            loading="lazy"
+                            className="h-full w-full border-0"
+                            sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts"
+                          />
+                        </div>
+                        <div className="flex flex-col justify-between p-5 sm:min-h-[150px] sm:p-7">
+                          <div>
+                            <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
+                              {solution.title}
+                            </p>
+                            <p className="mt-2 max-w-sm text-xs leading-6 text-graphite/65">
+                              {solution.tagline}
+                            </p>
+                          </div>
+                          <div className="mt-6 flex flex-wrap items-center gap-2">
+                            <a
+                              href={solution.previewUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 bg-[#111111] px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#00D4FF] hover:text-[#0B0B0A]"
+                            >
+                              Visit platform <span>→</span>
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => setActiveSolution(solution)}
+                              className="border border-[#2B2B2B]/15 px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-graphite/65 transition-colors hover:border-[#2B2B2B]/30 hover:text-ink"
+                            >
+                              Explore details
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+  );
+
   return (
     <div className="min-h-screen bg-[#F8F8F6] pt-16 text-[#111111]">
       <SEO
@@ -285,118 +434,61 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#2B2B2B]/10 pb-10 pt-6 sm:pb-12 sm:pt-8">
+      {/* Elevata */}
+      {renderSolutions(solutions.filter((solution) => solution.title === 'Elevata'))}
+
+      {/* How to use Elevata: SMEs and financial institutions */}
+      <section className="border-t border-[#2B2B2B]/10 bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="space-y-8 sm:space-y-10">
-            {solutions.map((solution, i) => (
-              <Reveal key={solution.title} delay={i * 50}>
-                <div className="grid items-start gap-5 border-b border-[#2B2B2B]/10 pb-8 last:border-b-0 sm:pb-10 lg:grid-cols-[1fr_1fr] lg:gap-8">
-                  <div className="order-2 flex h-full flex-col lg:order-1">
-                    <div className="flex items-start gap-3">
-                      <span className="font-display text-2xl leading-none tracking-[-0.05em] text-graphite/20 sm:text-3xl">
-                        {solution.index}
-                      </span>
-                      <div className="pt-0.5">
-                        <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-ink sm:text-xl">
-                          {solution.title}
-                        </h2>
-                        <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-graphite/55">
-                          {solution.subtitle}
-                        </p>
-                        {solution.eyebrow && (
-                          <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-graphite/50">
-                            {solution.eyebrow}
-                          </p>
-                        )}
-                        {solution.heading && (
-                          <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-2xl">
-                            {solution.heading}
-                          </h3>
-                        )}
-                        <p className="mt-3 text-xs leading-6 text-graphite/75 sm:text-sm">
-                          {solution.text}
-                        </p>
-                      </div>
-                    </div>
+          <div className="mb-8 max-w-3xl sm:mb-12">
+            <Reveal>
+              <div className="inline-flex items-center gap-2 border border-[#2B2B2B]/15 bg-[#F8F8F6] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-graphite/70">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]" />
+                Elevata · SME & Financial Institution Guide
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl lg:text-4xl">
+                How to Use Elevata
+              </h2>
+            </Reveal>
+          </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#2B2B2B]/10 pt-3">
-                      {solution.features.map((feature) => (
-                        <div
-                          key={feature}
-                          className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-graphite/60"
-                        >
-                          <span className="h-px w-3 bg-graphite/30" />
-                          {feature}
-                        </div>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveSolution(solution)}
-                      className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-bold uppercase tracking-[0.2em] text-ink transition-all hover:gap-3"
-                    >
-                      View more
-                      <span className="inline-block h-px w-5 bg-ink" />
-                    </button>
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            {elevataAudiences.map((audience, i) => (
+              <Reveal key={audience.id} delay={i * 100}>
+                <div className="h-full border border-[#2B2B2B]/12 bg-[#F8F8F6] p-6 sm:p-8">
+                  <div className="flex items-center gap-4 border-b border-[#2B2B2B]/10 pb-6">
+                    <span className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#111111] text-[#00D4FF] sm:h-24 sm:w-24">
+                      {audience.icon}
+                    </span>
+                    <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                      {audience.title}
+                    </h3>
                   </div>
 
-                  <div className="order-1 lg:order-2">
-                    <div className="overflow-hidden border border-[#2B2B2B]/12 bg-white shadow-sm">
-                      <div className="flex items-center gap-2 border-b border-[#2B2B2B]/10 bg-[#111111] px-3 py-2">
-                        <div className="flex gap-1">
-                          <span className="h-2 w-2 rounded-full bg-white/25" />
-                          <span className="h-2 w-2 rounded-full bg-white/25" />
-                          <span className="h-2 w-2 rounded-full bg-white/25" />
-                        </div>
-                        <span className="mx-auto font-mono text-[9px] uppercase tracking-[0.25em] text-white/60">
-                          {solution.title}
+                  <ol className="mt-6 space-y-5">
+                    {audience.steps.map((step, n) => (
+                      <li key={step.title} className="flex gap-4">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#2B2B2B]/20 bg-white font-mono text-[11px] font-bold text-ink">
+                          {String(n + 1).padStart(2, '0')}
                         </span>
-                      </div>
-                      <div className="h-[280px] w-full overflow-hidden border-b border-[#2B2B2B]/10 bg-white sm:h-[340px]">
-                        <iframe
-                          src={solution.previewUrl}
-                          title={`${solution.title} inline preview`}
-                          loading="lazy"
-                          className="h-full w-full border-0"
-                          sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts"
-                        />
-                      </div>
-                      <div className="flex flex-col justify-between p-5 sm:min-h-[150px] sm:p-7">
                         <div>
-                          <p className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
-                            {solution.title}
-                          </p>
-                          <p className="mt-2 max-w-sm text-xs leading-6 text-graphite/65">
-                            {solution.tagline}
-                          </p>
+                          <p className="font-display text-sm font-bold text-ink sm:text-base">{step.title}</p>
+                          <p className="mt-1 text-xs leading-6 text-graphite/70 sm:text-sm">{step.desc}</p>
                         </div>
-                        <div className="mt-6 flex flex-wrap items-center gap-2">
-                          <a
-                            href={solution.previewUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-[#111111] px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#00D4FF] hover:text-[#0B0B0A]"
-                          >
-                            Visit platform <span>→</span>
-                          </a>
-                          <button
-                            type="button"
-                            onClick={() => setActiveSolution(solution)}
-                            className="border border-[#2B2B2B]/15 px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-graphite/65 transition-colors hover:border-[#2B2B2B]/30 hover:text-ink"
-                          >
-                            Explore details
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Other solutions */}
+      {renderSolutions(solutions.filter((solution) => solution.title !== 'Elevata'))}
 
       {/* HafiConnect Interactive Two-Column Walkthrough */}
       <section className="border-t border-[#2B2B2B]/10 bg-[#F3F3F0] py-12 sm:py-16 lg:py-20">

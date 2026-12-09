@@ -1,6 +1,33 @@
 export const solutions = [
   {
     index: '01',
+    title: 'Elevata',
+    subtitle: 'SME Finance & Business Management Platform',
+    eyebrow: 'Record · Understand · Get Financed · Grow',
+    heading: 'Helping Small Businesses Grow with Smarter Finance',
+    text: 'Elevata helps small and medium businesses keep their books, understand their performance, and connect with financial institutions — all in one place. Record sales and expenses, get clear reports, and receive matched financing offers from trusted lenders.',
+    detail: 'Elevata is a business management and finance platform built for small and medium enterprises in Rwanda. Business owners record their sales, purchases, cash in, cash out and expenses in journals set up for their kind of business, and Elevata turns those records into clear financial reports and a business health picture. Financial institutions publish their loan and financing products on the platform, and businesses receive offers matched to their profile and performance, apply online, and track their applications and repayments. Elevata also runs virtual financial training sessions so entrepreneurs can build the skills to manage and grow their businesses.',
+    features: [
+      'Sales, purchases & expense journals',
+      'Templates for each kind of business',
+      'Financial reports & business health',
+      'Matched financing offers',
+      'Online loan applications',
+      'Repayment tracking',
+      'Financial institution portal',
+      'Virtual financial training',
+    ],
+    tagline: 'Smarter finance for small and medium businesses.',
+    color: '#2998d6',
+    links: [
+      { label: 'Home', href: 'https://elevata.voltaleltd.com/home' },
+      { label: 'Create account', href: 'https://elevata.voltaleltd.com/register' },
+      { label: 'Sign in', href: 'https://elevata.voltaleltd.com/login' },
+    ],
+    previewUrl: 'https://elevata.voltaleltd.com',
+  },
+  {
+    index: '02',
     title: 'Haficonnect',
     subtitle: 'Digital Marketplace & Services Hub',
     eyebrow: 'Discover · Compare · Connect · Get What You Need',
